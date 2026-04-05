@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <title>Contact Us - SD General Hospital</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
+  
+  <link rel="stylesheet" href="../assets/css/ContactUs.css">
+</head>
+
+<body>
+  <!-- Unified Navbar -->
+  <div class="navbar">
+    <div class="nav_container">
+      <div class="logo">
+        <h1 class="logo-text"><a href="index.html"><span class="sd">SD</span> General Hospital</a></h1>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="patients.html">Patients</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="departments.html">Departments</a>
+        <a href="billing.html">Billing</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="ContactUs.html" class="active">Contact Us</a>
+        <div id="loginLogoutNavItem" class="auth-btn"></div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="contact_cover">
+
+    <div class="container">
+      <h1>Contact Us</h1>
+
+      <div class="contact-info-section">
+        <div class="hospital-info">
+          <h2><i class="fas fa-hospital"></i> SD General Hospital</h2>
+          <div class="info-grid">
+            <div class="info-item">
+              <i class="fas fa-map-marker-alt"></i>
+              <div>
+                <strong>Address:</strong><br>
+                123 Medical Center Road<br>
+                Karachi, Pakistan 75500
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-phone"></i>
+              <div>
+                <strong>Phone:</strong><br>
+                Emergency: (123) 456-7890<br>
+                General: (123) 456-7891
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-envelope"></i>
+              <div>
+                <strong>Email:</strong><br>
+                info@sdgeneralhospital.com<br>
+                emergency@sdgeneralhospital.com
+              </div>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-clock"></i>
+              <div>
+                <strong>Hours:</strong><br>
+                Emergency: 24/7<br>
+                General: 8:00 AM - 8:00 PM
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-section">
+        <h2>Send us a Message</h2>
+        <form id="contactForm" class="contact-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="name">Full Name:</label>
+              <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email:</label>
+              <input type="email" id="email" name="email" placeholder="Enter your email" required />
+            </div>
+
+            <div class="form-group">
+              <label for="phone">Phone:</label>
+              <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" />
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject:</label>
+              <select id="subject" name="subject" required>
+                <option value="">Select Subject</option>
+                <option value="General Inquiry">General Inquiry</option>
+                <option value="Appointment">Appointment Request</option>
+                <option value="Emergency">Emergency</option>
+                <option value="Billing">Billing Question</option>
+                <option value="Feedback">Feedback</option>
+                <option value="Complaint">Complaint</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="message">Message:</label>
+              <textarea id="message" name="message" rows="5" placeholder="Enter your message" required></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-paper-plane"></i> Send Message
+            </button>
+            <button type="reset" class="btn btn-secondary">
+              <i class="fas fa-undo"></i> Reset
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="messages-section">
+        <h2>Messages Received</h2>
+        <div class="table-container">
+          <table id="messagesTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Subject</th>
+                <th>Message</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Messages will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>  
+  <script src="../assets/js/ContactUs.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Auth check
+      if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+        document.body.innerHTML = '<div style="text-align:center;padding:100px 20px;font-family:Segoe UI,sans-serif;">' +
+          '<h1 style="color:#e74c3c;margin-bottom:16px;">Access Denied</h1>' +
+          '<p style="color:#555;">You are not logged in. Please <a href="login.html" style="color:#3498db;font-weight:600;">login</a> to continue.</p></div>';
+        return;
+      }
+      // Logout button
+      var item = document.getElementById('loginLogoutNavItem');
+      if (item) {
+        var email = sessionStorage.getItem('loggedInEmail') || '';
+        item.innerHTML = '<a href="#" id="navLogoutLink">Logout (' + email + ')</a>';
+        document.getElementById('navLogoutLink').addEventListener('click', function(e) {
+          e.preventDefault();
+          sessionStorage.clear();
+          window.location.href = 'index.html';
+        });
+      }
+      // Hamburger toggle
+      var ham = document.getElementById('hamburger');
+      var nav = document.getElementById('navLinks');
+      if (ham && nav) {
+        ham.addEventListener('click', function() {
+          nav.classList.toggle('active');
+          ham.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+
+</body>
+
+</html>

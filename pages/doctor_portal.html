@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Portal - SD General Hospital</title> <!-- General styles --> <!-- Page-specific styles -->
+  
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
+  <link rel="stylesheet" href="../assets/css/doctor_portal.css">
+</head>
+<body>
+  <!-- Unified Navbar -->
+  <div class="navbar">
+    <div class="container">
+      <div class="logo">
+        <h1 class="logo-text"><a href="index.html"><span class="sd">SD</span> General Hospital</a></h1>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="patients.html">Patients</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="departments.html">Departments</a>
+        <a href="billing.html">Billing</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="ContactUs.html">Contact Us</a>
+        <div id="loginLogoutNavItem" class="auth-btn"></div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+    <header>
+</header>
+
+    <div class="container">
+        <h2 id="portalHeading">Patient Appointments</h2> <!-- General heading, personalization via JS -->
+        <button id="openPatientSelectModalBtn">Find/Change Patient</button>
+
+        <div id="patientAppointmentsDisplay">
+            <!-- Appointments for the selected patient will be loaded here -->
+            <p>Select a patient to view their appointments.</p>
+        </div>
+    </div>
+
+    <!-- Patient Selection Modal -->
+    <div id="patientSelectionModal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" id="closePatientSelectModalBtn">&times;</span>
+            <h3>Select Patient</h3>
+            <input type="text" id="modalPatientSearchInput" placeholder="Search patients...">
+            <div id="modalPatientList">
+                <!-- Patient list will be populated here by JavaScript -->
+            </div>
+        </div>
+    </div>    <script>
+        // Basic logout functionality for the portal
+        document.addEventListener('DOMContentLoaded', function() {
+            const loginLogoutNavItem = document.getElementById('loginLogoutNavItem');
+            const isLoggedIn = sessionStorage.getItem('isLoggedIn') === 'true';
+            const loggedInRole = sessionStorage.getItem('loggedInRole');
+            const loggedInDoctorName = sessionStorage.getItem('loggedInDoctorName'); // Get Doctor's Name
+
+            if (isLoggedIn && loggedInRole === 'doctor' && loggedInDoctorName) {
+                loginLogoutNavItem.innerHTML = '<a href="#" id="logoutLink">Logout</a>';
+                document.getElementById('logoutLink').addEventListener('click', function(e) {
+                    e.preventDefault();
+                    sessionStorage.removeItem('isLoggedIn');
+                    sessionStorage.removeItem('loggedInRole');
+                    sessionStorage.removeItem('loggedInEmail'); // Clear email
+                    sessionStorage.removeItem('loggedInDoctorName'); // Clear doctor's name
+                    window.location.href = 'index.html'; // Redirect to index page
+                });
+
+                // Personalize heading
+                const portalHeading = document.getElementById('portalHeading');
+                if (portalHeading) {
+                    portalHeading.textContent = `${loggedInDoctorName}'s Appointment Portal`;
+                }
+
+            } else {
+                // If not logged in as a doctor, or name is missing, redirect to login
+                window.location.href = 'login.html';
+            }
+        });
+    </script>
+  
+  <script src="../assets/js/doctor_portal.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Auth check
+      if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+        document.body.innerHTML = '<div style="text-align:center;padding:100px 20px;font-family:Segoe UI,sans-serif;">' +
+          '<h1 style="color:#e74c3c;margin-bottom:16px;">Access Denied</h1>' +
+          '<p style="color:#555;">You are not logged in. Please <a href="login.html" style="color:#3498db;font-weight:600;">login</a> to continue.</p></div>';
+        return;
+      }
+      // Logout button
+      var item = document.getElementById('loginLogoutNavItem');
+      if (item) {
+        var email = sessionStorage.getItem('loggedInEmail') || '';
+        item.innerHTML = '<a href="#" id="navLogoutLink">Logout (' + email + ')</a>';
+        document.getElementById('navLogoutLink').addEventListener('click', function(e) {
+          e.preventDefault();
+          sessionStorage.clear();
+          window.location.href = 'index.html';
+        });
+      }
+      // Hamburger toggle
+      var ham = document.getElementById('hamburger');
+      var nav = document.getElementById('navLinks');
+      if (ham && nav) {
+        ham.addEventListener('click', function() {
+          nav.classList.toggle('active');
+          ham.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

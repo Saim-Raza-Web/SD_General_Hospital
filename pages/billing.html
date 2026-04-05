@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <title>Billing - SD General Hospital</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  
+  <link rel="stylesheet" href="../assets/css/billing.css">
+</head>
+
+<body>
+  <!-- Unified Navbar -->
+  <div class="navbar">
+    <div class="nav_container">
+      <div class="logo">
+        <h1 class="logo-text"><a href="index.html"><span class="sd">SD</span> General Hospital</a></h1>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="patients.html">Patients</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="departments.html">Departments</a>
+        <a href="billing.html" class="active">Billing</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="ContactUs.html">Contact Us</a>
+        <div id="loginLogoutNavItem" class="auth-btn"></div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="billing_cover">
+
+    <div class="container">
+      <h1>Billing System</h1>
+
+      <div class="billing-form-section">
+        <h2>Add New Bill</h2>
+        <form id="billingForm" class="billing-form">
+          <div class="form-grid">
+            <div class="form-group">
+              <label for="patientSelect">Patient:</label>
+              <select id="patientSelect" name="patient_id" required>
+                <option value="">Select Patient</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="appointmentSelect">Appointment (Optional):</label>
+              <select id="appointmentSelect" name="appointment_id">
+                <option value="">Select Appointment</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="description">Description:</label>
+              <input type="text" id="description" name="description" placeholder="Enter bill description" required />
+            </div>
+
+            <div class="form-group">
+              <label for="amount">Amount (Rs):</label>
+              <input type="number" id="amount" name="amount" min="0" step="0.01" placeholder="0.00" required />
+            </div>
+
+            <div class="form-group">
+              <label for="paymentStatus">Payment Status:</label>
+              <select id="paymentStatus" name="status" required>
+                <option value="">Select Status</option>
+                <option value="Pending">Pending</option>
+                <option value="Paid">Paid</option>
+                <option value="Overdue">Overdue</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="dueDate">Due Date:</label>
+              <input type="date" id="dueDate" name="due_date" />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary">
+              <i class="fas fa-plus"></i> Generate Bill
+            </button>
+            <button type="reset" class="btn btn-secondary">
+              <i class="fas fa-undo"></i> Reset
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div class="billing-records-section">
+        <h2>Billing Records</h2>
+        <div class="table-container">
+          <table id="billingTable">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Patient</th>
+                <th>Description</th>
+                <th>Amount</th>
+                <th>Status</th>
+                <th>Due Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <!-- Billing records will be loaded here -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </div>  
+  <script src="../assets/js/billing.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Auth check
+      if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+        document.body.innerHTML = '<div style="text-align:center;padding:100px 20px;font-family:Segoe UI,sans-serif;">' +
+          '<h1 style="color:#e74c3c;margin-bottom:16px;">Access Denied</h1>' +
+          '<p style="color:#555;">You are not logged in. Please <a href="login.html" style="color:#3498db;font-weight:600;">login</a> to continue.</p></div>';
+        return;
+      }
+      // Logout button
+      var item = document.getElementById('loginLogoutNavItem');
+      if (item) {
+        var email = sessionStorage.getItem('loggedInEmail') || '';
+        item.innerHTML = '<a href="#" id="navLogoutLink">Logout (' + email + ')</a>';
+        document.getElementById('navLogoutLink').addEventListener('click', function(e) {
+          e.preventDefault();
+          sessionStorage.clear();
+          window.location.href = 'index.html';
+        });
+      }
+      // Hamburger toggle
+      var ham = document.getElementById('hamburger');
+      var nav = document.getElementById('navLinks');
+      if (ham && nav) {
+        ham.addEventListener('click', function() {
+          nav.classList.toggle('active');
+          ham.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+
+</body>
+
+</html>

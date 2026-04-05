@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <title>Inventory - SD General Hospital</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+
+  
+  <link rel="stylesheet" href="../assets/css/inventory.css">
+</head>
+<body>
+  <!-- Unified Navbar -->
+  <div class="navbar">
+    <div class="nav_container">
+      <div class="logo">
+        <h1 class="logo-text"><a href="index.html"><span class="sd">SD</span> General Hospital</a></h1>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="patients.html">Patients</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="departments.html">Departments</a>
+        <a href="billing.html">Billing</a>
+        <a href="inventory.html" class="active">Inventory</a>
+        <a href="ContactUs.html">Contact Us</a>
+        <div id="loginLogoutNavItem" class="auth-btn"></div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+
+<div class="inventory_cover">
+
+  <div class="container">
+    <h1>Inventory Management</h1>
+    
+    <div class="inventory-form-section">
+      <h2>Add New Item</h2>
+      <form id="inventoryForm" class="inventory-form">
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="itemName">Item Name:</label>
+            <input type="text" id="itemName" name="item_name" placeholder="Enter item name" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="category">Category:</label>
+            <select id="category" name="category" required>
+              <option value="">Select Category</option>
+              <option value="Medicine">Medicine</option>
+              <option value="Medical Supplies">Medical Supplies</option>
+              <option value="Equipment">Equipment</option>
+              <option value="Consumables">Consumables</option>
+            </select>
+          </div>
+          
+          <div class="form-group">
+            <label for="description">Description:</label>
+            <textarea id="description" name="description" placeholder="Enter item description"></textarea>
+          </div>
+          
+          <div class="form-group">
+            <label for="quantity">Quantity:</label>
+            <input type="number" id="quantity" name="quantity" min="0" placeholder="0" required />
+          </div>
+          
+          <div class="form-group">
+            <label for="unitPrice">Unit Price (Rs):</label>
+            <input type="number" id="unitPrice" name="unit_price" min="0" step="0.01" placeholder="0.00" />
+          </div>
+          
+          <div class="form-group">
+            <label for="supplier">Supplier:</label>
+            <input type="text" id="supplier" name="supplier" placeholder="Enter supplier name" />
+          </div>
+          
+          <div class="form-group">
+            <label for="reorderLevel">Reorder Level:</label>
+            <input type="number" id="reorderLevel" name="reorder_level" min="0" placeholder="10" />
+          </div>
+          
+          <div class="form-group">
+            <label for="expiryDate">Expiry Date:</label>
+            <input type="date" id="expiryDate" name="expiry_date" />
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <button type="submit" class="btn btn-primary">
+            <i class="fas fa-plus"></i> Add Item
+          </button>
+          <button type="reset" class="btn btn-secondary">
+            <i class="fas fa-undo"></i> Reset
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="inventory-records-section">
+      <h2>Inventory Records</h2>
+      <div class="table-container">
+        <table id="inventoryTable">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Item Name</th>
+              <th>Category</th>
+              <th>Description</th>
+              <th>Quantity</th>
+              <th>Unit Price</th>
+              <th>Supplier</th>
+              <th>Reorder Level</th>
+              <th>Expiry Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Inventory records will be loaded here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>  
+  <script src="../assets/js/inventory.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Auth check
+      if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+        document.body.innerHTML = '<div style="text-align:center;padding:100px 20px;font-family:Segoe UI,sans-serif;">' +
+          '<h1 style="color:#e74c3c;margin-bottom:16px;">Access Denied</h1>' +
+          '<p style="color:#555;">You are not logged in. Please <a href="login.html" style="color:#3498db;font-weight:600;">login</a> to continue.</p></div>';
+        return;
+      }
+      // Logout button
+      var item = document.getElementById('loginLogoutNavItem');
+      if (item) {
+        var email = sessionStorage.getItem('loggedInEmail') || '';
+        item.innerHTML = '<a href="#" id="navLogoutLink">Logout (' + email + ')</a>';
+        document.getElementById('navLogoutLink').addEventListener('click', function(e) {
+          e.preventDefault();
+          sessionStorage.clear();
+          window.location.href = 'index.html';
+        });
+      }
+      // Hamburger toggle
+      var ham = document.getElementById('hamburger');
+      var nav = document.getElementById('navLinks');
+      if (ham && nav) {
+        ham.addEventListener('click', function() {
+          nav.classList.toggle('active');
+          ham.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8">
+  <title>Patients - SD General Hospital</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+    
+  <link rel="stylesheet" href="../assets/css/patients.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+  <div class="navbar">
+    <div class="nav_container">
+      <div class="logo">
+        <div class="logo-wrapper">
+          <h1 class="logo">
+            <a href="index.html"><span class="sd">SD</span>
+              <span class="gh">General Hospital</span></a>
+          </h1>
+        </div>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html" class="active">Home</a>
+        <a href="patients.html">Patients</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="departments.html">Departments</a>
+        <a href="billing.html">Billing</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="ContactUs.html">Contact Us</a>
+        <div id="loginLogoutNavItem" class="auth-btn"></div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="patient_cover">
+
+    <div class="container">
+      <h1>Patient Registration</h1>
+
+      <button id="openPatientModalBtn">Add New Patient</button>
+
+      <!-- The Modal -->
+      <div id="patientModal" class="modal">
+        <!-- Modal content -->
+        <div class="modal-content">
+          <span class="close-button">&times;</span>
+          <h2>Add New Patient</h2>
+          <form id="patientForm">
+            <label>Full Name:</label>
+            <input type="text" name="name" required>
+
+            <div class="form-group">
+              <label for="dob">Date of Birth</label>
+              <input type="date" id="dob" name="dob" required>
+            </div>
+            <div class="form-group">
+              <label for="phone">Phone Number</label>
+              <input type="tel" id="phone" name="phone" required>
+            </div>
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input type="email" id="email" name="email">
+            </div>
+            <div class="form-group">
+              <label for="address">Address</label>
+              <textarea id="address" name="address"></textarea>
+            </div>
+            <label>Gender:</label>
+            <select name="gender" required>
+              <option value="">Select</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+
+            <label>Medical History:</label>
+            <textarea name="medical_history"></textarea>
+
+            <button type="submit">Add Patient</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- The Select Doctor Modal -->
+      <div id="selectDoctorModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <span class="close-button"
+            onclick="document.getElementById('selectDoctorModal').style.display='none'">&times;</span>
+          <h2>Select a Doctor for <span id="selectDoctorModalTitle"></span></h2>
+          <input type="text" id="doctorSearchInput" placeholder="Search for doctors..">
+          <div id="doctorListContainer" class="list-container">
+            <!-- Doctors will be dynamically populated here -->
+          </div>
+          <div id="noResultsMessage" class="no-results" style="display: none;">
+            <p>No doctors found matching your search.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- The Patient History Modal -->
+      <div id="patientHistoryModal" class="modal" style="display: none;">
+        <div class="modal-content">
+          <span class="close-button" id="closeHistoryModalBtn">&times;</span>
+          <h2>Patient History: <span id="historyPatientName"></span></h2>
+          <div id="patientHistoryDetails">
+            <p><strong>Age:</strong> <span id="historyPatientAge"></span></p>
+            <p><strong>Gender:</strong> <span id="historyPatientGender"></span></p>
+            <p><strong>Phone:</strong> <span id="historyPatientContact"></span></p>
+            <p><strong>Email:</strong> <span id="historyPatientEmail"></span></p>
+            <p><strong>Address:</strong> <span id="historyPatientAddress"></span></p>
+          </div>
+          <h3>Appointments:</h3>
+          <div id="historyPatientAppointments">
+            <!-- Appointment details will be populated here by JavaScript -->
+            <em>Appointment details are not yet available.</em>
+          </div>
+          <button id="newAppointmentFromHistoryBtn" style="margin-top: 15px;">New Appointment</button>
+        </div>
+      </div>
+
+      <h2>Patient Records</h2>
+      <table id="patientsTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Gender</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Address</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Records will be populated by patients.js -->
+        </tbody>
+      </table>
+    </div>
+
+  </div>  
+  <script src="../assets/js/patients.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Auth check
+      if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+        document.body.innerHTML = '<div style="text-align:center;padding:100px 20px;font-family:Segoe UI,sans-serif;">' +
+          '<h1 style="color:#e74c3c;margin-bottom:16px;">Access Denied</h1>' +
+          '<p style="color:#555;">You are not logged in. Please <a href="login.html" style="color:#3498db;font-weight:600;">login</a> to continue.</p></div>';
+        return;
+      }
+      // Logout button
+      var item = document.getElementById('loginLogoutNavItem');
+      if (item) {
+        var email = sessionStorage.getItem('loggedInEmail') || '';
+        item.innerHTML = '<a href="#" id="navLogoutLink">Logout (' + email + ')</a>';
+        document.getElementById('navLogoutLink').addEventListener('click', function(e) {
+          e.preventDefault();
+          sessionStorage.clear();
+          window.location.href = 'index.html';
+        });
+      }
+      // Hamburger toggle
+      var ham = document.getElementById('hamburger');
+      var nav = document.getElementById('navLinks');
+      if (ham && nav) {
+        ham.addEventListener('click', function() {
+          nav.classList.toggle('active');
+          ham.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments - SD General Hospital</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/appointment.css">
+</head>
+
+<body>
+  <!-- Unified Navbar -->
+  <div class="navbar">
+    <div class="nav_container">
+      <div class="logo">
+        <h1 class="logo-text"><a href="index.html"><span class="sd">SD</span> General Hospital</a></h1>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="patients.html">Patients</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="appointments.html" class="active">Appointments</a>
+        <a href="departments.html">Departments</a>
+        <a href="billing.html">Billing</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="ContactUs.html">Contact Us</a>
+        <div id="loginLogoutNavItem" class="auth-btn"></div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+    <div class="appointments_cover">
+
+        <div class="App">
+            <div class="container">
+                <h1>Appointment Management</h1>
+
+                <!-- Error Container -->
+                <div id="errorContainer" class="alert alert-danger" style="display:none;"></div>
+
+                <!-- Appointment Creation Section -->
+                <!-- Appointment Modal -->
+                <div id="appointmentModal" class="modal">
+                    <div class="modal-content">
+                        <span class="modal-close">&times;</span>
+                        <h2>Book New Appointment</h2>
+                        <form id="modalAppointmentForm" class="form-grid">
+                            <div class="form-group">
+                                <label for="modalPatientSelect">Patient:</label>
+                                <select id="modalPatientSelect" name="patientSelect" required>
+                                    <option value="">Select Patient</option>
+                                    <!-- Patients will be dynamically populated -->
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="modalDoctorSelect">Doctor:</label>
+                                <select id="modalDoctorSelect" name="doctorSelect" required>
+                                    <option value="">Select Doctor</option>
+                                    <!-- Doctors will be dynamically populated -->
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="modalAppointmentDate">Date:</label>
+                                <input type="date" id="modalAppointmentDate" name="appointmentDate" required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="modalAppointmentTime">Time:</label>
+                                <input type="time" id="modalAppointmentTime" name="appointmentTime" required>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="modalAppointmentReason">Reason for Appointment:</label>
+                                <textarea id="modalAppointmentReason" name="appointmentReason"
+                                    placeholder="Briefly describe the reason for your appointment" required></textarea>
+                            </div>
+
+                            <div class="form-group full-width">
+                                <button type="submit" class="btn btn-primary">Book Appointment</button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <button id="openAppointmentModalBtn" class="btn btn-success">Add New Appointment</button>
+
+                <!-- Filtering Section -->
+                <div class="filter-section">
+                    <h2>Filter Appointments</h2>
+                    <form id="filterForm" class="form-grid">
+                        <div class="form-group">
+                            <label for="statusFilter">Status:</label>
+                            <select id="statusFilter" name="status">
+                                <option value="">All Statuses</option>
+                                <option value="Scheduled">Scheduled</option>
+                                <option value="Completed">Completed</option>
+                                <option value="Cancelled">Cancelled</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="dateFilter">Date:</label>
+                            <input type="date" id="dateFilter" name="appointment_date">
+                        </div>
+
+                        <div class="form-group">
+                            <button type="submit" class="btn btn-secondary">Apply Filter</button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Appointments Table -->
+                <div class="table-responsive">
+                    <h2>Current Appointments</h2>
+                    <table id="appointmentsTable" class="table">
+                        <thead>
+                            <tr>
+                                <th>Patient</th>
+                                <th>Doctor</th>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Appointments will be dynamically loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>  
+  <script src="../assets/js/appointments.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      // Auth check
+      if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+        document.body.innerHTML = '<div style="text-align:center;padding:100px 20px;font-family:Segoe UI,sans-serif;">' +
+          '<h1 style="color:#e74c3c;margin-bottom:16px;">Access Denied</h1>' +
+          '<p style="color:#555;">You are not logged in. Please <a href="login.html" style="color:#3498db;font-weight:600;">login</a> to continue.</p></div>';
+        return;
+      }
+      // Logout button
+      var item = document.getElementById('loginLogoutNavItem');
+      if (item) {
+        var email = sessionStorage.getItem('loggedInEmail') || '';
+        item.innerHTML = '<a href="#" id="navLogoutLink">Logout (' + email + ')</a>';
+        document.getElementById('navLogoutLink').addEventListener('click', function(e) {
+          e.preventDefault();
+          sessionStorage.clear();
+          window.location.href = 'index.html';
+        });
+      }
+      // Hamburger toggle
+      var ham = document.getElementById('hamburger');
+      var nav = document.getElementById('navLinks');
+      if (ham && nav) {
+        ham.addEventListener('click', function() {
+          nav.classList.toggle('active');
+          ham.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+
+</body>
+
+</html>

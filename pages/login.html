@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - SD General Hospital</title>
+  <link rel="stylesheet" href="../assets/css/login.css">
+</head>
+<body>
+    <div class="login-container">
+        <div class="logo-placeholder">
+            <h1>SD General Hospital</h1> <!-- Simple text logo -->
+        </div>
+        <h2>User Login</h2>
+        <form id="loginForm">
+            <div class="form-group" id="roleSelection">
+                <label>Login as:</label>
+                <label><input type="radio" name="role" value="admin" checked> Admin</label>
+                <label><input type="radio" name="role" value="doctor"> Doctor</label>
+            </div>
+            <div class="form-group">
+                <label for="loginId">Email / Doctor ID:</label>
+                <input type="text" id="loginId" name="loginId" required>
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <button type="submit">Login</button>
+            <p id="errorMessage" class="error-message"></p>
+            <button type="button" id="changePasswordBtn" class="secondary-btn" style="display: none;">Change Password</button>
+        </form>
+    </div>  
+  <script src="../assets/js/login.js"></script>
+</body>
+</html>

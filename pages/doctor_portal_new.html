@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Portal - SD General Hospital</title>
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/navbar.css">
+  <link rel="stylesheet" href="../assets/css/doctor_portal.css">
+</head>
+<body>
+  <!-- Unified Navbar -->
+  <div class="navbar">
+    <div class="container">
+      <div class="logo">
+        <h1 class="logo-text"><a href="index.html"><span class="sd">SD</span> General Hospital</a></h1>
+      </div>
+      <div class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="patients.html">Patients</a>
+        <a href="doctors.html">Doctors</a>
+        <a href="appointments.html">Appointments</a>
+        <a href="departments.html">Departments</a>
+        <a href="billing.html">Billing</a>
+        <a href="inventory.html">Inventory</a>
+        <a href="ContactUs.html">Contact Us</a>
+        <div id="loginLogoutNavItem" class="auth-btn"></div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+    <div class="doctor_portal_cover">
+
+        <div class="container">
+            <div class="portal-header">
+                <h1 id="portalHeading">Doctor Portal</h1>
+                <p id="doctorWelcome">Welcome, Dr. <span id="doctorName">Loading...</span></p>
+            </div>
+
+            <div class="portal-actions">
+                <button id="openPatientSelectModalBtn" class="btn btn-primary">
+                    <i class="fas fa-users"></i> Find/Change Patient
+                </button>
+                <button id="refreshDataBtn" class="btn btn-secondary">
+                    <i class="fas fa-sync"></i> Refresh Data
+                </button>
+            </div>
+
+            <div class="patient-appointments-section">
+                <h2>Patient Appointments</h2>
+                <div id="patientAppointmentsDisplay">
+                    <div class="no-patient-selected">
+                        <i class="fas fa-user-injured"></i>
+                        <p>Select a patient to view their appointments.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Patient Selection Modal -->
+        <div id="patientSelectionModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Select Patient</h3>
+                    <span class="close-button" id="closePatientSelectModalBtn">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="modalPatientSearchInput" placeholder="Search patients..." class="search-input">
+                    <div id="modalPatientList" class="patient-list">
+                        <!-- Patient list will be populated here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  <script src="../assets/js/doctor_portal.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (sessionStorage.getItem('isLoggedIn') !== 'true') {
+        document.body.innerHTML = '<div style="text-align:center;padding:100px 20px;font-family:Segoe UI,sans-serif;">' +
+          '<h1 style="color:#e74c3c;">Access Denied</h1>' +
+          '<p>Please <a href="login.html" style="color:#3498db;">login</a> to continue.</p></div>';
+        return;
+      }
+      var item = document.getElementById('loginLogoutNavItem');
+      if (item) {
+        var email = sessionStorage.getItem('loggedInEmail') || '';
+        item.innerHTML = '<a href="#" id="navLogoutLink">Logout (' + email + ')</a>';
+        document.getElementById('navLogoutLink').addEventListener('click', function(e) {
+          e.preventDefault();
+          sessionStorage.clear();
+          window.location.href = 'index.html';
+        });
+      }
+      var ham = document.getElementById('hamburger');
+      var nav = document.getElementById('navLinks');
+      if (ham && nav) {
+        ham.addEventListener('click', function() {
+          nav.classList.toggle('active');
+          ham.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+
+</body>
+</html>

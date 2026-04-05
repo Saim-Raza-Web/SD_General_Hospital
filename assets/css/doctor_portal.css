@@ -1,0 +1,178 @@
+/* doctor_portal.css */
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #eef2f7; /* Light background for the portal page */
+    color: #333;
+}
+
+/* Container for the main content of the doctor portal */
+.container {
+    width: 90%;
+    max-width: 1200px; /* Allow wider content for appointment lists */
+    margin: 20px auto; /* Standard margin */
+    margin-top: 110px; /* Adjusted for fixed navbar */
+    padding: 30px;
+    background: #ffffff;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+#portalHeading {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    border-bottom: 2px solid #3498db;
+    padding-bottom: 10px;
+}
+
+#appointmentsDisplay ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+#appointmentsDisplay li {
+    background-color: #f9f9f9;
+    border: 1px solid #eee;
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+#appointmentsDisplay li:hover {
+    border-left: 3px solid #3498db;
+}
+
+#user-actions #loginLogoutNavItem {
+  list-style-type: none; /* From style.css */
+  padding: 0;
+  margin: 0;
+}
+
+/* Modal Styles */
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1000; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+    padding-top: 60px;
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 5% auto; /* 5% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 80%; /* Could be more or less, depending on screen size */
+    max-width: 500px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px 0 rgba(0,0,0,0.2),0 6px 20px 0 rgba(0,0,0,0.19);
+}
+
+.close-button {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close-button:hover,
+.close-button:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+#modalPatientSearchInput {
+    width: calc(100% - 22px); /* Full width minus padding and border */
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+}
+
+#modalPatientList {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid #eee;
+    padding: 0; /* Reset padding if ul/li will have it */
+}
+
+#modalPatientList ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+#modalPatientList li {
+    padding: 10px;
+    border-bottom: 1px solid #eee;
+    cursor: pointer;
+}
+
+#modalPatientList li:last-child {
+    border-bottom: none;
+}
+
+#modalPatientList li:hover {
+    background-color: #f0f0f0;
+}
+
+/* Styling for buttons that open the modal and general appointment display */
+#openPatientSelectModalBtn,
+#patientAppointmentsDisplay button#changePatientBtnModalOpen {
+    background-color: #007bff;
+    color: white;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    margin-top: 10px; /* Add some space above the button */
+    margin-bottom: 20px; /* Space below the button before appointment list */
+}
+
+#openPatientSelectModalBtn:hover,
+#patientAppointmentsDisplay button#changePatientBtnModalOpen:hover {
+    background-color: #0056b3;
+}
+
+#patientAppointmentsDisplay h3 {
+    color: #333;
+    margin-top: 0; /* Reset top margin if button is above */
+    margin-bottom: 15px;
+}
+
+#patientAppointmentsDisplay h4 {
+    color: #555;
+    margin-top: 20px; /* Space above upcoming/past titles */
+    margin-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    padding-bottom: 5px;
+}
+
+#patientAppointmentsDisplay ul {
+    list-style-position: inside; /* Keeps bullets inside padding */
+    padding-left: 0; /* Remove default ul padding */
+}
+
+#patientAppointmentsDisplay li {
+    background-color: #f9f9f9; /* Consistent with other lists */
+    border: 1px solid #ddd; /* Consistent border */
+    padding: 12px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    line-height: 1.5;
+}
+
+#patientAppointmentsDisplay li:hover {
+    border-left: 3px solid #007bff; /* Highlight on hover */
+}
